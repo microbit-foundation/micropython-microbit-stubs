@@ -19,6 +19,12 @@ const languages = [
   "lol",
 ];
 
+// Languages that still download unapproved translations; the rest take only
+// what a proofreader has approved, with unapproved strings in English. Drop a
+// language once the download summary shows nothing unapproved, or after
+// trying `npm run i18n:download -- --approved-only <id>` and reviewing the diff.
+const includeUnapproved = ["de", "ko", "zh-CN", "zh-TW"];
+
 export default defineConfig({
   crowdin: {
     project: "microbitorg",
@@ -26,6 +32,7 @@ export default defineConfig({
     directory: "apps/python-editor-v3",
   },
   languages,
+  includeUnapproved,
   // api.en.json is generated from the stubs by `npm run i18n:typeshed-to-crowdin`
   // in Crowdin's message/description JSON, and the translations are converted
   // back into lang/<lang>/ by scripts/build-translations.sh, so the tool only
