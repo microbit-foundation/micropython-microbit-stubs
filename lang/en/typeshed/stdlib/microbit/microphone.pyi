@@ -78,7 +78,7 @@ def sound_level() -> int:
     """
     ...
 
-def sound_level_db() -> int:
+def sound_level_db() -> float:
     """Get the sound pressure level in decibels (dB) in the range of 52.0 to 110.0 dB.
 
     Example: ``microphone.sound_level_db()``
